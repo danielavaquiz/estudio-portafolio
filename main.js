@@ -1,152 +1,250 @@
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const COLORES=['#2f4bff','#ff6fb5','#ffd23f','#3ddc97','#ff7a3d','#a78bfa'];
+/* Portafolio · animaciones con GSAP + Lenis (estilo estudio boutique) */
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, CustomEase);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = matchMedia('(pointer: coarse)').matches;
+const PRIMARY = '#ff5400', WHITE = '#fdf8f5', SECOND = '#f8eee8', ACCENT = '#f9e2e1', BLACK = '#000';
 
-/* ---- Proyectos (provisional: cambiar títulos, medidas e imágenes) ---- */
-const proyectos=[...Array(8)].map((_,i)=>({t:'Proyecto 0'+(i+1),d:'Dimensiones por definir',c:COLORES[i%6]}));
-$('#grid').innerHTML=proyectos.map((p,i)=>`<article class="card" style="--rot:${(i%2?1:-1)*(1+i%3)}deg"><div class="foto"><div style="--c:${p.c}">0${i+1}</div></div><h3>${p.t}</h3><small>${p.d}</small></article>`).join('');
+/* ---------- Lenis (scroll suave) ---------- */
+const lenis = new Lenis({ duration: isTouch ? 1 : 1.4, wheelMultiplier: .85, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+lenis.stop();
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = $(a.getAttribute('href')); if (!t) return;
+  e.preventDefault(); lenis.scrollTo(t, { offset: 0, duration: 1.6 });
+}));
 
-/* ---- Titular letra por letra ---- */
-$$('.titular .linea').forEach((ln,li)=>{
-  let n=0;
-  const wrap=node=>[...node.childNodes].forEach(c=>{
-    if(c.nodeType===3){const f=document.createDocumentFragment();
-      [...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='l';s.textContent=ch===' '?' ':ch;s.style.animationDelay=(li*.3+n++*.045)+'s';f.appendChild(s)});
-      c.replaceWith(f)}else wrap(c)});
-  wrap(ln);
-});
+/* ---------- Ilustraciones provisionales (reemplazar por fotos) ---------- */
+function rng(seed) { let s = seed * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+const PALS = [
+  [PRIMARY, BLACK, WHITE, ACCENT], [BLACK, PRIMARY, ACCENT, WHITE], [ACCENT, PRIMARY, BLACK, WHITE],
+  [WHITE, BLACK, PRIMARY, ACCENT], [PRIMARY, ACCENT, BLACK, WHITE], [SECOND, PRIMARY, BLACK, ACCENT]
+];
+function art(seed, pal, w, h) {
+  const r = rng(seed + 3); let out = `<rect width="${w}" height="${h}" fill="${pal[0]}"/>`;
+  out += `<circle cx="${w * (.2 + r() * .6)}" cy="${h * (.14 + r() * .12)}" r="${w * (.08 + r() * .07)}" fill="${pal[3]}"/>`;
+  let x = -w * .05; const base = h * .94;
+  while (x < w) {
+    const bw = w * (.16 + r() * .18), bh = h * (.28 + r() * .42), c = pal[1 + Math.floor(r() * 3)];
+    const kind = r();
+    if (kind < .3) out += `<path d="M${x} ${base}V${base - bh + bw / 2}a${bw / 2} ${bw / 2} 0 0 1 ${bw} 0V${base}Z" fill="${c}"/>`;
+    else if (kind < .45) out += `<path d="M${x} ${base}L${x + bw / 2} ${base - bh}L${x + bw} ${base}Z" fill="${c}"/>`;
+    else out += `<rect x="${x}" y="${base - bh}" width="${bw}" height="${bh}" fill="${c}"/>`;
+    if (kind >= .45) {
+      const wc = c === pal[0] ? pal[3] : pal[0];
+      for (let yy = base - bh + bh * .12; yy < base - bh * .2; yy += bh * .2)
+        for (let xx = x + bw * .15; xx < x + bw * .8; xx += bw * .3)
+          out += `<rect x="${xx}" y="${yy}" width="${bw * .14}" height="${bh * .09}" fill="${wc}"/>`;
+    }
+    x += bw * (.9 + r() * .2);
+  }
+  out += `<rect y="${base}" width="${w}" height="${h - base}" fill="${pal[1]}"/>`;
+  return out;
+}
 
-/* ---- Barra de progreso + efectos ligados al scroll ---- */
-const barra=$('#barra');
-const words=(()=>{const sw=$('.scroll-words');sw.innerHTML=sw.textContent.trim().split(' ').map(w=>`<span>${w}</span>`).join(' ');return $$('span',sw)})();
-const sw=$('.scroll-words');
-const portada=$('#portada'), pw=$('#portadaWrap'), ptxt=$('.portada-txt');
-const calle=$('#calle'), dims=$('#dims'), dimEls=$$('.dim');
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+/* ---------- Proyectos (provisional: cambiar nombres, categorías e imágenes) ---------- */
+const proyectos = [
+  ['PROYECTO 01', 'Residencial'], ['PROYECTO 02', 'Cultural'], ['PROYECTO 03', 'Educativo'], ['PROYECTO 04', 'Urbano'],
+  ['PROYECTO 05', 'Paisaje'], ['PROYECTO 06', 'Comercial'], ['PROYECTO 07', 'Vivienda'], ['PROYECTO 08', 'Equipamiento']
+];
+const BRUSH = 'M25.007 729.507C25.007 729.507 136.507 1065.7 290.007 969.007C506.711 832.495 -164.765 175.16 89.5069 44.5066C315.057 -71.3883 462.507 559.507 615.507 515.007C768.507 470.507 615.507 25.0068 615.507 25.0068';
+$('#grid').innerHTML = proyectos.map(([n, c], i) => `
+<a class="p-card" href="#contacto">
+  <div class="p-img">
+    <svg viewBox="0 0 709 1012" preserveAspectRatio="xMidYMid slice">${art(i * 7 + 1, PALS[i % 6], 709, 1012)}</svg>
+    <svg viewBox="0 0 709 1012" preserveAspectRatio="xMidYMid slice" style="pointer-events:none;overflow:visible">
+      <defs><mask id="bm${i}" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1109" height="1412"><path class="brush" d="${BRUSH}" stroke="#fff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" fill="none"/></mask></defs>
+      <g mask="url(#bm${i})">${art(i * 7 + 1, PALS[(i + 3) % 6], 709, 1012)}</g>
+    </svg>
+  </div>
+  <div class="p-detail"><div><div class="p-name">${n}</div><div class="p-cat">${c}</div></div>
+  <div class="p-arrow"><svg viewBox="0 0 16 16"><path d="M3 13L13 3M5 3h8v8"/></svg></div></div>
+</a>`).join('');
 
-/* siluetas originales (SVG con piernas y brazos animados) */
-const caras=['#ff6fb5','#2f4bff','#3ddc97','#ff7a3d','#a78bfa'];
-const walkers=caras.map((c,i)=>{
-  const d=document.createElement('div');d.className='walker';
-  d.innerHTML=`<svg viewBox="0 0 100 130"><g class="cuerpo">
-    <g class="brazo b"><rect x="45" y="58" width="9" height="34" rx="4.5" fill="${c}" opacity=".8"/></g>
-    <g class="pierna b"><rect x="44" y="96" width="12" height="32" rx="6" fill="${c}" opacity=".8"/></g>
-    <rect x="34" y="52" width="32" height="52" rx="14" fill="${c}"/>
-    <circle cx="50" cy="32" r="17" fill="${c}"/>
-    <g class="pierna"><rect x="44" y="96" width="12" height="32" rx="6" fill="${c}"/></g>
-    <g class="brazo"><rect x="45" y="58" width="9" height="34" rx="4.5" fill="${c}"/></g>
-  </g></svg>`;
-  d.style.bottom=(12+(i%2)*1.5)+'vh';document.body.appendChild(d);return d;
-});
+/* showcase */
+const slideSizes = [[560, 720], [720, 720], [520, 720], [800, 720], [600, 720], [680, 720]];
+const showTrack = $('#showTrack');
+const mkSlides = () => slideSizes.map(([w, h], i) => `<div class="slide"><svg viewBox="0 0 ${w} ${h}">${art(i * 11 + 5, PALS[(i + 1) % 6], w, h)}</svg></div>`).join('');
+showTrack.innerHTML = mkSlides() + mkSlides() + mkSlides();
 
-function alScroll(){
-  const h=innerHeight, y=scrollY, total=document.documentElement.scrollHeight-h;
-  barra.style.width=(y/total*100)+'%';
+/* ---------- utilidades ---------- */
+const maskLines = (el, cls) => {
+  const split = new SplitText(el, { type: 'lines', linesClass: cls });
+  split.lines.forEach(l => { const m = document.createElement('span'); m.className = cls + '-mask hl-mask'; m.style.cssText = 'display:block;overflow:hidden;padding:.04em 0'; l.parentNode.insertBefore(m, l); m.appendChild(l); });
+  return split.lines;
+};
 
-  // palabras que se colorean
-  const r=sw.getBoundingClientRect();
-  const p=clamp((h*.75-r.top)/(r.height+h*.25));
-  words.forEach((w,i)=>w.classList.toggle('on',i/words.length<p));
+/* ---------- Loader ---------- */
+function runLoader() {
+  const done = () => { document.body.classList.remove('loading'); $('#loader').style.display = 'none'; lenis.start(); document.dispatchEvent(new Event('ready')); };
+  if (reduce) return done();
+  document.body.classList.add('loading');
+  const bgs = ['#lbOrange', '#lbPink'];
+  gsap.set(bgs, { drawSVG: '0% 100%', strokeWidth: 3000 });
+  gsap.set('#lRibbon', { drawSVG: '0%' });
+  const tl = gsap.timeline({ onComplete: done });
+  tl.to('.loader-name span', { y: 0, duration: .9, ease: 'power4.out' }, .2)
+    .to('#lRibbon', { drawSVG: '100%', duration: 1.1, ease: 'power2.inOut' }, .3)
+    .to('.loader-inner', { yPercent: -30, opacity: 0, duration: .5, ease: 'power2.in' }, 1.7)
+    .to('#lbPink', { strokeWidth: 0, drawSVG: '100% 100%', duration: 1.1, ease: 'power3.inOut' }, 1.8)
+    .to('#lbOrange', { strokeWidth: 0, drawSVG: '100% 100%', duration: 1.1, ease: 'power3.inOut' }, 2.05);
+  setTimeout(() => { if ($('#loader').style.display !== 'none') done(); }, 8000);
+}
 
-  // portada que se expande
-  const rp=pw.getBoundingClientRect();
-  const q=clamp(-rp.top/(rp.height-h));
-  const e=1-Math.pow(1-clamp(q*1.6),3);
-  const W=innerWidth,H=h;
-  portada.style.width=(W*.34+(W-W*.34)*e)+'px';
-  portada.style.height=(W*.26+(H-W*.26)*e)+'px';
-  portada.style.borderRadius=(40*(1-e))+'px';
-  portada.style.transform=`rotate(${(1-e)*-4}deg)`;
-  ptxt.classList.toggle('on',e>.85);
+/* ---------- Hero ---------- */
+function setupHero() {
+  const lines = maskLines($('#heroHeading'), 'hero-line');
+  const pills = $$('.hero .pill');
+  const paths = $$('.hero-path path');
+  gsap.set(lines, { y: '115%', opacity: 0 });
+  gsap.set(pills, { opacity: 0, scale: .4, y: 20 });
+  gsap.set($$('.hero .pill-t'), { y: '105%', opacity: 0 });
+  gsap.set(paths, { drawSVG: '0%', strokeWidth: 0 });
+  gsap.set('.hero-art svg', { scale: 1.15 });
+  gsap.set('#header', { yPercent: -120 });
 
-  // siluetas cruzando la pantalla mientras se pasa por la calle
-  const rc=calle.getBoundingClientRect();
-  const c=clamp((h-rc.top)/(rc.height+h*.0));
-  const activo=rc.top<h*.6&&rc.bottom>h*.35;
-  walkers.forEach((w,i)=>{
-    const v=clamp(c*1.5-i*.12,0,1.0);
-    w.classList.toggle('on',activo&&v>0&&v<1);
-    const dir=i%2?-1:1;
-    const x=dir>0?-120+v*(innerWidth+240):innerWidth+120-v*(innerWidth+240);
-    w.style.transform=`translateX(${x}px) scaleX(${dir})`;
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } }).timeScale(.75);
+  tl.to(lines, { y: '0%', opacity: 1, duration: .85, stagger: .12, ease: 'back.out(1.4)' }, 0);
+  pills.forEach((p, i) => {
+    const t = .3 + i * .35;
+    tl.to(p, { opacity: 1, scale: 1, y: 0, duration: .55, ease: 'back.out(2.5)' }, t)
+      .to($('.pill-t', p), { y: '0%', opacity: 1, duration: .5, ease: 'back.out(1.6)' }, t + .15);
+  });
+  paths.forEach((p, i) => {
+    tl.to(p, { drawSVG: '100%', duration: .9 }, .6 + i * .2).to(p, { strokeWidth: 30, duration: .9 }, .6 + i * .2);
+  });
+  tl.to('.hero-art svg', { scale: 1, duration: 1.6, ease: 'power3.out' }, 0)
+    .to('#header', { yPercent: 0, duration: .8, ease: 'power3.out' }, .3);
+  document.addEventListener('ready', () => tl.play(), { once: true });
+
+  // parallax suave del arte
+  gsap.to('.hero-art svg', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero-art', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // trazos laterales se "respiran" al hacer scroll
+  gsap.to('.hero-path', { y: 120, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+}
+
+/* ---------- Franja curva de texto ---------- */
+function setupMarquee() {
+  const tp = $('#mqTP'); const unit = 'ESPACIO / FORMA / COLOR / TIPOLOGÍA / ';
+  tp.textContent = unit.repeat(8);
+  const len = tp.getComputedTextLength() / 8 || 1200;
+  gsap.to(tp, { attr: { startOffset: -len }, duration: len / 75, ease: 'none', repeat: -1 });
+  gsap.set(['.mq-bg', '.mq-mask'], { drawSVG: '100% 100%' });
+  gsap.to(['.mq-bg', '.mq-mask'], { drawSVG: '0% 100%', duration: 1.3, ease: 'power2.out', scrollTrigger: { trigger: '#heroMarquee', start: 'top 95%', once: true },
+    onComplete: () => $('.mq-group').removeAttribute('mask') });
+}
+
+/* ---------- Sobre mí: letras que se pintan con el scroll ---------- */
+function setupAbout() {
+  const para = $('#aboutPara'); const pills = $$('.about .pill');
+  const split = new SplitText(para, { type: 'chars,words', charsClass: 'about-char' });
+  const chars = split.chars;
+  gsap.set(chars, { color: 'rgba(255,84,0,.45)' });
+  gsap.set(pills, { opacity: 0, scale: .6, y: 24 });
+  const dist = () => innerWidth < 480 ? 1150 : innerWidth < 992 ? 1550 : 2200;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.about', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
+  chars.forEach((c, i) => {
+    const t = (i / chars.length) * 85;
+    tl.to(c, { color: PRIMARY, scale: 1.12, rotation: () => gsap.utils.random(-4, 4), duration: 3.5, ease: 'power1.out' }, t)
+      .to(c, { color: BLACK, scale: 1, rotation: 0, duration: 3.5, ease: 'power1.inOut' }, t + 3.5);
+  });
+  [35, 72, 96].forEach((at, i) => pills[i] && tl.to(pills[i], { opacity: 1, scale: 1, y: 0, duration: 6, ease: 'back.out(2)' }, at));
+}
+
+/* ---------- Carrusel infinito ---------- */
+function setupShowcase() {
+  let x = 0, setW = 0;
+  const measure = () => { const s = $$('.slide', showTrack); setW = s[s.length / 3].offsetLeft - s[0].offsetLeft; };
+  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  let dir = -1;
+  gsap.ticker.add((t, dt) => {
+    const v = lenis.velocity || 0;
+    if (Math.abs(v) > .1) dir = v > 0 ? -1 : 1;
+    x += dir * (1.5 + Math.min(Math.abs(v) * .6, 14)) * (dt / 16.6);
+    if (x <= -setW) x += setW; if (x > 0) x -= setW;
+    gsap.set(showTrack, { x });
+  });
+  gsap.from('.slide', { yPercent: 12, opacity: 0, stagger: .08, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#showcase', start: 'top 85%', once: true } });
+}
+
+/* ---------- Proyectos ---------- */
+function setupProjects() {
+  maskLines($('#proyectos .sec-heading'), 'sh').forEach(l => gsap.from(l, { yPercent: 115, duration: .9, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#proyectos .sec-head', start: 'top 80%' } }));
+  ScrollTrigger.batch('.p-card', { start: 'top 90%', onEnter: els => gsap.fromTo(els, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .12, ease: 'power3.out' }) });
+  gsap.set('.p-card', { opacity: 0 });
+
+  const tag = $('#cursorTag'); const qx = gsap.quickTo(tag, 'x', { duration: .35, ease: 'power3' }), qy = gsap.quickTo(tag, 'y', { duration: .35, ease: 'power3' });
+  $$('.p-card').forEach(card => {
+    const brush = $('.brush', card);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(brush, { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: .8, ease: 'power2.out' }, 0).to(brush, { strokeWidth: 1200, duration: .8, ease: 'power2.out' }, 0);
+    card.addEventListener('mouseenter', () => { tl.timeScale(1).play(); gsap.to(tag, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)' }); });
+    card.addEventListener('mouseleave', () => { tl.timeScale(1.6).reverse(); gsap.to(tag, { opacity: 0, scale: .5, duration: .2 }); });
+    card.addEventListener('mousemove', e => { qx(e.clientX); qy(e.clientY); });
   });
 
-  // dimensiones una por una
-  const rd=dims.getBoundingClientRect();
-  const t=clamp(-rd.top/(rd.height-h));
-  const n=Math.min(2,Math.floor(t*3.0));
-  dimEls.forEach((el,i)=>el.classList.toggle('up',i<=n&&t>0.02));
+  const end = $$('.projects-end .pill');
+  gsap.set(end, { opacity: 0, scale: .5 });
+  gsap.to(end, { opacity: 1, scale: 1, stagger: .18, duration: .6, ease: 'back.out(2.5)', scrollTrigger: { trigger: '.projects-end', start: 'top 60%' } });
+  maskLines($('.end-para'), 'ep').forEach((l, i) => gsap.from(l, { yPercent: 115, duration: .9, delay: i * .1, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.projects-end', start: 'top 70%' } }));
 }
-addEventListener('scroll',alScroll,{passive:true});addEventListener('resize',alScroll);alScroll();
 
-/* ---- Aparición de tarjetas ---- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
-$$('.card').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
-
-/* ---- Color de fondo que cambia por sección ---- */
-const secs=$$('[data-bg]');
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.body.style.background=e.target.dataset.bg;document.body.style.color=e.target.dataset.fg}}),{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s=>io2.observe(s));
-// las dimensiones traen su propio color
-$$('.dim').forEach(d=>d.style.pointerEvents='none');
-
-/* ---- Etiqueta "Ver proyecto" que sigue al cursor ---- */
-const tag=$('#cursorTag');
-$$('.foto').forEach(f=>{
-  f.addEventListener('mousemove',e=>{
-    tag.style.left=e.clientX+'px';tag.style.top=e.clientY+'px';tag.classList.add('on');
-    const b=f.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
-    f.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`;
+/* ---------- Dimensiones: trazo negro + capas que se abren ---------- */
+function setupServices() {
+  maskLines($('#dims .sec-heading'), 'sv').forEach(l => gsap.from(l, { yPercent: 115, duration: .9, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#dims .sec-head', start: 'top 80%' } }));
+  const body = $('#servBody'), path = $('#servPath'), layers = $$('.layer', body);
+  gsap.set(path, { drawSVG: '0%' });
+  const data = layers.map(l => {
+    const icon = $('.s-icon', l), para = $('.s-para', l);
+    const w = icon.getBoundingClientRect().width;
+    gsap.set(icon, { width: 0, scale: 0, opacity: 0 });
+    gsap.set(para, { xPercent: -50, scale: 0, opacity: 0, rotation: 0 });
+    return { icon, para, w };
   });
-  f.addEventListener('mouseleave',()=>{tag.classList.remove('on');f.style.transform=''});
-});
-
-/* ---- Botones magnéticos ---- */
-$$('.imán').forEach(b=>{
-  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
-    b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});
-  b.addEventListener('mouseleave',()=>b.style.transform='');
-});
-
-/* ---- Etiquetas arrastrables (y lanzan confeti al soltarse) ---- */
-$$('[data-drag]').forEach(el=>{
-  let sx,sy,ox=0,oy=0,drag=false;
-  el.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;el.setPointerCapture(e.pointerId);el.style.animation='none';el.style.opacity=1});
-  el.addEventListener('pointermove',e=>{if(!drag)return;el.style.transform=`translate(${ox+e.clientX-sx}px,${oy+e.clientY-sy}px) rotate(${(e.clientX-sx)*.05}deg) scale(1.1)`});
-  el.addEventListener('pointerup',e=>{if(!drag)return;drag=false;ox+=e.clientX-sx;oy+=e.clientY-sy;
-    el.style.transition='transform .5s cubic-bezier(.3,1.8,.5,1)';el.style.transform=`translate(${ox}px,${oy}px) scale(1)`;
-    setTimeout(()=>el.style.transition='',500);confeti(e.clientX,e.clientY,26)});
-});
-
-/* ---- Confeti ---- */
-const cv=$('#confeti'),cx=cv.getContext('2d');let piezas=[],corre=false;
-function ajusta(){cv.width=innerWidth;cv.height=innerHeight}ajusta();addEventListener('resize',ajusta);
-function confeti(x,y,n=60){
-  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;
-    piezas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:6+Math.random()*10,c:COLORES[i%6],f:Math.random()<.4?'c':'r',vida:110+Math.random()*60})}
-  if(!corre){corre=true;requestAnimationFrame(paso)}
+  const tl = gsap.timeline({ scrollTrigger: { trigger: body, start: 'top 70%', end: 'bottom 70%', scrub: 1.2, invalidateOnRefresh: true } });
+  tl.to(path, { drawSVG: '100%', ease: 'none', duration: 1 }, 0);
+  data.forEach((d, i) => {
+    const t = .08 + (i / (data.length - 1)) * .62;
+    tl.to(d.icon, { width: d.w, scale: 1, opacity: 1, duration: .14, ease: 'back.out(1.6)' }, t)
+      .to(d.para, { scale: 1, opacity: 1, rotation: gsap.utils.random(-4, 4), duration: .14, ease: 'back.out(2)' }, t + .08);
+  });
 }
-function paso(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  piezas=piezas.filter(p=>p.vida-->0);
-  piezas.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;
-    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.vida/40);
-    if(p.f==='c'){cx.beginPath();cx.arc(0,0,p.s/2,0,7);cx.fill()}else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
-  if(piezas.length)requestAnimationFrame(paso);else{corre=false;cx.clearRect(0,0,cv.width,cv.height)}
+
+/* ---------- Footer ---------- */
+function setupFooter() {
+  const heads = $$('.footer-heading'); const inner = heads.map(h => { const m = document.createElement('span'); m.className = 'fh-mask'; const s = document.createElement('span'); s.style.display = 'block'; s.innerHTML = h.innerHTML; h.innerHTML = ''; m.appendChild(s); h.appendChild(m); return s; });
+  gsap.set(inner, { yPercent: 115, opacity: 0 });
+  gsap.to(inner, { yPercent: 0, opacity: 1, duration: .8, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.footer', start: 'top 80%' } });
+  gsap.from('.footer-sub,.f-item', { y: 30, opacity: 0, stagger: .1, duration: .8, scrollTrigger: { trigger: '.footer', start: 'top 70%' } });
+
+  const logo = $('#footerBtm'); let bounced = false;
+  gsap.set(logo, { scaleY: .15 });
+  ScrollTrigger.create({ trigger: '.footer', start: 'top bottom', end: 'bottom bottom',
+    onUpdate: self => {
+      const vel = Math.min(Math.abs(self.getVelocity() || 0) / 1500, .25);
+      if (self.progress >= .9) { if (!bounced) { bounced = true; gsap.killTweensOf(logo); gsap.to(logo, { scaleY: 1, duration: 1.4, ease: 'elastic.out(1.2,.35)', overwrite: 'auto' }); } }
+      else { bounced = false; const base = self.direction === 1 ? .15 + self.progress * 1.15 + vel : .15 + self.progress * .95;
+        gsap.to(logo, { scaleY: Math.max(.15, Math.min(base, 1.4)), duration: .1, ease: 'power1.out', overwrite: 'auto' }); }
+    },
+    onLeaveBack: () => { bounced = false; gsap.to(logo, { scaleY: .15, duration: .25, overwrite: 'auto' }); } });
 }
-$('#contacto').addEventListener('click',e=>{if(!e.target.closest('a'))confeti(e.clientX,e.clientY,90)});
-$('.sticker').addEventListener('click',e=>confeti(e.clientX,e.clientY,70));
 
-/* ---- Huevo de pascua: clic en el nombre cambia la paleta ---- */
-let giro=0;
-$('#nombre').addEventListener('click',()=>{giro=(giro+60)%360;document.documentElement.style.filter=`hue-rotate(${giro}deg)`;});
+/* ---------- Botones y menú ---------- */
+function setupButtons() {
+  $$('.nav-pill').forEach(p => { const path = $('path', p); gsap.set(path, { drawSVG: '0% 0%' });
+    p.addEventListener('mouseenter', () => gsap.fromTo(path, { drawSVG: '0% 0%' }, { drawSVG: '0% 100%', duration: .5, ease: 'power2.out', overwrite: true }));
+    p.addEventListener('mouseleave', () => gsap.to(path, { drawSVG: '100% 100%', duration: .35, ease: 'power2.in', overwrite: true })); });
+  $$('.cta').forEach(b => { const a = $('.cta-arrow', b);
+    b.addEventListener('mouseenter', () => gsap.fromTo(a, { rotation: 0 }, { rotation: 45, duration: .4, ease: 'back.out(2)' }));
+    b.addEventListener('mouseleave', () => gsap.to(a, { rotation: 0, duration: .3 })); });
+}
 
-/* ---- Rastro de formas al mover el ratón por la portada ---- */
-const hero=$('.hero');let ult=0;
-hero.addEventListener('mousemove',e=>{
-  const n=performance.now();if(n-ult<70)return;ult=n;
-  const s=document.createElement('i');const sz=10+Math.random()*22;
-  s.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:${sz}px;height:${sz}px;background:${COLORES[Math.random()*6|0]};border-radius:${Math.random()<.5?'50%':'4px'};pointer-events:none;z-index:1;transition:transform 1s,opacity 1s;transform:translate(-50%,-50%) rotate(0);opacity:.9`;
-  document.body.appendChild(s);
-  requestAnimationFrame(()=>{s.style.transform=`translate(-50%,${40+Math.random()*60}px) rotate(${Math.random()*360}deg) scale(.2)`;s.style.opacity=0});
-  setTimeout(()=>s.remove(),1000);
+/* ---------- Arranque ---------- */
+(document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => {
+  setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupProjects(); setupServices(); setupFooter(); setupButtons();
+  ScrollTrigger.refresh();
+  runLoader();
 });

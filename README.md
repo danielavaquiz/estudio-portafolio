@@ -1,5 +1,11 @@
 # Portafolio de arquitectura
 
-Sitio estático (index.html, styles.css, main.js). Abrir index.html en el navegador.
+Sitio estático inspirado en la estética de estudios boutique (naranja, rosa, crema y negro; tipografía condensada; animaciones con GSAP y scroll suave con Lenis).
 
-Pendiente: textos, contacto, colores hex, imágenes originales y siluetas.
+- `index.html`, `styles.css`, `main.js`: el sitio. Abrir `index.html` en el navegador.
+- `vendor/`: GSAP (+ ScrollTrigger, SplitText, DrawSVG, CustomEase) y Lenis, incluidos localmente.
+
+## Pendiente de personalizar
+- Nombre (`TU NOMBRE`), correo y redes en `index.html`.
+- Colores: variables al inicio de `styles.css` (`--primary`, `--pink`, etc.) y constantes en `main.js`.
+- Proyectos: arreglo `proyectos` y la función `art()` en `main.js` (hoy son ilustraciones provisionales; reemplazar por fotos).

@@ -4,99 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio de arquitectura</title>
+<meta name="description" content="Portafolio de arquitectura: proyectos, procesos y dimensiones tipológica, estética y morfológica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="confeti"></canvas>
-<div class="barra" id="barra"></div>
 
-<header class="menu">
-  <nav><a href="#proyectos">proyectos</a><a href="#sobre-mi">sobre mí</a></nav>
-  <a class="nombre" href="#inicio" id="nombre">TU NOMBRE<span>✺</span></a>
-  <a class="contacto imán" href="#contacto">Contacto</a>
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <svg class="loader-bg" viewBox="0 0 1500 1093" preserveAspectRatio="xMidYMid slice" fill="none">
+    <path id="lbOrange" d="M1500 0C687.437 32.0206 767.477 1069.1 4.43e-05 1093" stroke="#FF5400" stroke-width="1000" stroke-linecap="round"/>
+    <path id="lbPink" d="M0 0C812.563 32.0206 732.523 1069.1 1500 1093" stroke="#F9E2E1" stroke-width="3000" stroke-linecap="round"/>
+  </svg>
+  <div class="loader-inner">
+    <svg class="loader-ribbon" viewBox="0 0 1000 120" fill="none"><path id="lRibbon" d="M5 70 C 120 10, 200 110, 320 60 S 520 10, 640 70 S 860 110, 995 40" stroke="#FF5400" stroke-width="14" stroke-linecap="round"/></svg>
+    <div class="loader-name"><span>TU NOMBRE</span></div>
+  </div>
+</div>
+
+<div class="page">
+<!-- HEADER -->
+<header class="header" id="header">
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="#proyectos" class="nav-pill"><span>Proyectos</span><svg viewBox="0 0 75 36" fill="none"><path d="M3 22C10 5 18 3 25 8C32 14 8 24 15 30C26 40 33 -4 45 3C54 9 30 28 40 33C52 39 62 -4 72 8"/></svg></a>
+      <a href="#sobre-mi" class="nav-pill"><span>Sobre mí</span><svg viewBox="0 0 75 36" fill="none"><path d="M3 22C10 5 18 3 25 8C32 14 8 24 15 30C26 40 33 -4 45 3C54 9 30 28 40 33C52 39 62 -4 72 8"/></svg></a>
+    </div>
+    <a href="#inicio" class="logo" aria-label="Inicio">TU NOMBRE</a>
+    <div class="nav-right">
+      <span class="nav-timing">Disponible · Prácticas 2027</span>
+      <a href="#contacto" class="cta"><span class="cta-text">Contacto</span><span class="cta-arrow"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M5 3h8v8"/></svg></span><i class="cta-fill"></i></a>
+    </div>
+  </nav>
 </header>
 
-<!-- 1 · HERO -->
-<section id="inicio" class="hero" data-bg="#fff8ee" data-fg="#111">
-  <svg class="trazo t-a" viewBox="0 0 300 60"><path d="M5 40 C 60 5, 110 70, 160 30 S 260 10, 295 35"/></svg>
-  <svg class="trazo t-b" viewBox="0 0 120 120"><path d="M10 60 C 10 10, 110 10, 110 60 S 20 115, 30 70"/></svg>
-  <svg class="trazo t-c" viewBox="0 0 200 40"><path d="M5 20 L40 5 L75 35 L110 5 L145 35 L195 12"/></svg>
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-wrap">
+    <div class="hero-text">
+      <div class="pill black p-two"><span class="pill-t">Estudiante de arquitectura</span></div>
+      <h1 class="heading" id="heroHeading">ARQUITECTURA CON CARÁCTER</h1>
+      <div class="pill black p-one"><span class="pill-t">Proyectos &amp; procesos</span></div>
+      <div class="pill black p-three"><span class="pill-t">Cero planos aburridos</span></div>
+    </div>
 
-  <h1 class="titular" aria-label="Arquitectura con carácter">
-    <span class="linea">Arquitectura</span>
-    <span class="linea">con <em>carácter</em></span>
-  </h1>
-  <p class="sub">Portafolio · Estudiante de arquitectura</p>
-
-  <span class="tag t1" data-drag>Tipológica</span>
-  <span class="tag t2" data-drag>Estética</span>
-  <span class="tag t3" data-drag>Morfológica</span>
-  <span class="sticker s1">arrástrame<br>✦</span>
-  <div class="scrolldown">scroll ↓</div>
-</section>
-
-<!-- 2 · FRANJAS -->
-<section class="franjas">
-  <div class="franja f1"><div class="pista"><span>DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ </span><span>DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ </span></div></div>
-  <div class="franja f2"><div class="pista inv"><span>ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ </span><span>ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ </span></div></div>
-</section>
-
-<!-- 3 · PORTADA QUE SE EXPANDE -->
-<section class="portada-wrap" id="portadaWrap" data-bg="#fff8ee" data-fg="#111">
-  <div class="portada-sticky">
-    <div class="portada" id="portada">
-      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
-        <rect width="800" height="500" fill="#2f4bff"/>
-        <circle cx="620" cy="130" r="90" fill="#ffd23f"/>
-        <rect x="80" y="220" width="180" height="280" fill="#ff6fb5"/>
-        <rect x="260" y="140" width="150" height="360" fill="#3ddc97"/>
-        <path d="M410 500 V250 A110 110 0 0 1 630 250 V500Z" fill="#ff7a3d"/>
-        <rect x="630" y="300" width="170" height="200" fill="#a78bfa"/>
-        <g fill="#fff8ee"><rect x="105" y="250" width="30" height="40"/><rect x="155" y="250" width="30" height="40"/><rect x="105" y="320" width="30" height="40"/><rect x="155" y="320" width="30" height="40"/><rect x="285" y="170" width="28" height="36"/><rect x="335" y="170" width="28" height="36"/><rect x="285" y="240" width="28" height="36"/><rect x="335" y="240" width="28" height="36"/></g>
+    <div class="hero-art" id="heroArt">
+      <svg viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+        <rect width="1600" height="640" fill="#FF5400"/>
+        <g class="sun"><circle cx="1240" cy="170" r="92" fill="#F9E2E1"/></g>
+        <rect x="120" y="260" width="260" height="380" fill="#000"/>
+        <rect x="380" y="150" width="220" height="490" fill="#FDF8F5"/>
+        <path d="M600 640V330a150 150 0 0 1 300 0V640Z" fill="#F9E2E1"/>
+        <rect x="900" y="300" width="240" height="340" fill="#000"/>
+        <rect x="1140" y="220" width="260" height="420" fill="#FDF8F5"/>
+        <g fill="#FF5400" class="wins">
+          <rect x="160" y="300" width="50" height="60"/><rect x="250" y="300" width="50" height="60"/><rect x="160" y="400" width="50" height="60"/><rect x="250" y="400" width="50" height="60"/><rect x="160" y="500" width="50" height="60"/><rect x="250" y="500" width="50" height="60"/>
+          <rect x="415" y="190" width="45" height="55"/><rect x="500" y="190" width="45" height="55"/><rect x="415" y="290" width="45" height="55"/><rect x="500" y="290" width="45" height="55"/><rect x="415" y="390" width="45" height="55"/><rect x="500" y="390" width="45" height="55"/>
+          <rect x="940" y="340" width="50" height="60"/><rect x="1040" y="340" width="50" height="60"/>
+          <rect x="1180" y="260" width="48" height="58"/><rect x="1260" y="260" width="48" height="58"/><rect x="1340" y="260" width="48" height="58"/>
+        </g>
+        <rect x="0" y="600" width="1600" height="40" fill="#000"/>
       </svg>
-      <h2 class="portada-txt">Proyecto<br>destacado</h2>
+    </div>
+
+    <svg class="hero-path left" viewBox="0 0 300 700" fill="none"><path d="M150 10C20 80 280 150 150 230C20 310 280 380 150 460C20 540 220 600 140 690"/></svg>
+    <svg class="hero-path right" viewBox="0 0 300 700" fill="none"><path d="M150 10C280 80 20 150 150 230C280 310 20 380 150 460C280 540 80 600 160 690"/></svg>
+
+    <div class="hero-marquee" id="heroMarquee">
+      <svg viewBox="0 0 1440 300">
+        <defs><mask id="mqMask"><path class="mq-mask" d="M-60 170C220 20 520 300 820 150S1320 50 1500 150" stroke="#fff" stroke-width="150" stroke-linecap="round" fill="none"/></mask></defs>
+        <path class="mq-bg" d="M-60 170C220 20 520 300 820 150S1320 50 1500 150" stroke="#FF5400" stroke-width="130" stroke-linecap="round" fill="none"/>
+        <g class="mq-group" mask="url(#mqMask)">
+          <path id="mqPath" d="M-60 170C220 20 520 300 820 150S1320 50 1500 150" fill="none"/>
+          <text class="mq-text"><textPath href="#mqPath" id="mqTP" startOffset="0"></textPath></text>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
 
-<!-- 4 · SOBRE MÍ -->
-<section id="sobre-mi" class="sobre" data-bg="#111" data-fg="#fff">
-  <p class="scroll-words">Soy estudiante de arquitectura y me interesa entender cómo el espacio, la forma y la tipología se encuentran para contar una historia. Cada proyecto es una pregunta sobre cómo habitamos, y me gusta responderla con color, juego y mucha curiosidad.</p>
-</section>
-
-<!-- 5 · SILUETAS -->
-<section class="calle" id="calle" data-bg="#ffd23f" data-fg="#111">
-  <h2 class="calle-t">¡vamos a<br>caminar!</h2>
-  <div class="acera"></div>
-</section>
-
-<!-- 6 · PROYECTOS -->
-<section id="proyectos" class="proyectos" data-bg="#ff6fb5" data-fg="#111">
-  <h2 class="gran">Proyectos<sup>08</sup></h2>
-  <div class="grid" id="grid"></div>
-</section>
-
-<!-- 7 · DIMENSIONES -->
-<section class="dimensiones" id="dims">
-  <div class="dim-stick">
-    <div class="dim d1"><span class="num">01</span><h3>Tipológica</h3><p>Cómo se organiza y se clasifica el espacio según su uso y su lógica.</p></div>
-    <div class="dim d2"><span class="num">02</span><h3>Estética</h3><p>La búsqueda de color, ritmo y expresión que da identidad a cada obra.</p></div>
-    <div class="dim d3"><span class="num">03</span><h3>Morfológica</h3><p>La forma como resultado: volumen, proporción y relación con el entorno.</p></div>
+<!-- SOBRE MÍ (pinned) -->
+<section class="about" id="sobre-mi">
+  <div class="about-pinned">
+    <div class="eyebrow">Un poco sobre mí</div>
+    <p class="about-para" id="aboutPara">Entiendo la arquitectura como una pregunta sobre cómo habitamos. Cada proyecto mezcla tipología, estética y forma para contar una historia con carácter.</p>
+    <div class="pill orange a-two"><span class="pill-t">Sobrepensadora profesional</span></div>
+    <div class="pill orange a-one"><span class="pill-t">Obsesionada con la forma</span></div>
+    <div class="pill orange a-three"><span class="pill-t">Alérgica a lo genérico</span></div>
   </div>
 </section>
 
-<!-- 8 · CONTACTO -->
-<footer id="contacto" class="cierre" data-bg="#2f4bff" data-fg="#fff">
-  <h2 class="gran">¡Hablemos!</h2>
-  <a class="mail imán" href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a>
-  <p class="redes"><a href="#">Instagram</a> · <a href="#">LinkedIn</a> · <a href="#">Behance</a></p>
-  <p class="pista-juego">psst… toca el fondo para lanzar confeti 🎉</p>
-  <small>© 2026 · Hecho con color</small>
+<!-- SHOWCASE MARQUEE -->
+<section class="showcase" id="showcase"><div class="showcase-track" id="showTrack"></div></section>
+
+<!-- PROYECTOS -->
+<section class="projects" id="proyectos">
+  <div class="sec-head">
+    <div class="eyebrow">Proyectos destacados</div>
+    <h2 class="sec-heading">PROYECTOS SELECCIONADOS</h2>
+  </div>
+  <div class="projects-grid" id="grid"></div>
+
+  <div class="projects-end">
+    <p class="end-para">HAY MÁS, PERO ESO ES PARA OTRA PÁGINA.</p>
+    <div class="pill orange e-one"><span class="pill-t">Se complica la trama</span></div>
+    <div class="pill black e-two"><span class="pill-t">Muy conveniente</span></div>
+    <div class="pill orange e-three"><span class="pill-t">Hay más</span></div>
+    <a href="#contacto" class="cta big"><span class="cta-text">Ver todos los proyectos</span><span class="cta-arrow"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M5 3h8v8"/></svg></span><i class="cta-fill"></i></a>
+  </div>
+</section>
+
+<!-- DIMENSIONES -->
+<section class="services" id="dims">
+  <div class="sec-head">
+    <div class="eyebrow">Mis dimensiones</div>
+    <h2 class="sec-heading">ASÍ PIENSO UN PROYECTO</h2>
+  </div>
+  <div class="services-body" id="servBody">
+    <svg class="services-path" viewBox="0 0 1440 1500" preserveAspectRatio="none" fill="none"><path id="servPath" d="M720 0C720 120 240 160 240 330S1200 430 1200 620 240 760 240 900 1200 1020 1200 1200 720 1360 720 1500"/></svg>
+    <div class="layer"><div class="block"><span class="s-text">TIPO</span><span class="s-icon i1"><svg viewBox="0 0 100 100"><rect x="10" y="10" width="38" height="38" fill="#FF5400"/><rect x="52" y="10" width="38" height="38" fill="#000"/><rect x="10" y="52" width="38" height="38" fill="#000"/><rect x="52" y="52" width="38" height="38" fill="#FF5400"/></svg></span><span class="s-text">LÓGICA</span><p class="s-para">Cómo se organiza y se clasifica el espacio según su uso y su lógica.</p></div></div>
+    <div class="layer"><div class="block"><span class="s-text">ESTÉ</span><span class="s-icon i2"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#FF5400"/><circle cx="50" cy="50" r="22" fill="#F9E2E1"/><circle cx="50" cy="50" r="8" fill="#000"/></svg></span><span class="s-text">TICA</span><p class="s-para">Color, ritmo y expresión: lo que da identidad a cada obra.</p></div></div>
+    <div class="layer"><div class="block"><span class="s-text">MORFO</span><span class="s-icon i3"><svg viewBox="0 0 100 100"><path d="M50 8 92 88H8Z" fill="#000"/><path d="M50 36 72 80H28Z" fill="#FF5400"/></svg></span><span class="s-text">LÓGICA</span><p class="s-para">La forma como resultado: volumen, proporción y relación con el entorno.</p></div></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="contacto">
+  <div class="footer-top">
+    <div class="footer-left">
+      <h2 class="footer-heading">¿HABLAMOS</h2>
+      <h2 class="footer-heading">DE TU</h2>
+      <h2 class="footer-heading">PROYECTO?</h2>
+      <p class="footer-sub">O simplemente di hola.</p>
+    </div>
+    <div class="footer-right">
+      <div class="f-item"><div class="f-label">Contacto</div><a class="f-link" href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></div>
+      <div class="f-item"><div class="f-label">Redes</div><a class="f-link" href="#">Instagram</a><a class="f-link" href="#">LinkedIn</a><a class="f-link" href="#">Behance</a></div>
+    </div>
+  </div>
+  <div class="footer-btm" id="footerBtm">TU NOMBRE</div>
 </footer>
+</div>
 
 <div class="cursor-tag" id="cursorTag">Ver proyecto</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
