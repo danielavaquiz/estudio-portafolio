@@ -46,13 +46,21 @@ function art(seed, pal, w, h) {
 }
 
 /* ---------- Proyectos (provisional: cambiar nombres, categorías e imágenes) ---------- */
+// Para usar tus imágenes: en "imgs" pon las rutas, p. ej. ['img/proyecto-01/1.jpg','img/proyecto-01/2.jpg'].
+// Mientras esté vacío se muestran ilustraciones provisionales.
 const proyectos = [
-  ['PROYECTO 01', 'Residencial'], ['PROYECTO 02', 'Cultural'], ['PROYECTO 03', 'Educativo'], ['PROYECTO 04', 'Urbano'],
-  ['PROYECTO 05', 'Paisaje'], ['PROYECTO 06', 'Comercial'], ['PROYECTO 07', 'Vivienda'], ['PROYECTO 08', 'Equipamiento']
+  { n: 'PROYECTO 01', c: 'Residencial', imgs: [], d: 'Una vivienda pensada desde la luz y el recorrido. El proyecto organiza sus espacios alrededor de un patio que ordena la vida cotidiana y conecta los ambientes con el entorno inmediato.' },
+  { n: 'PROYECTO 02', c: 'Cultural', imgs: [], d: 'Un espacio para el encuentro y la expresión. La propuesta juega con volúmenes simples y color para crear un hito reconocible, abierto a la comunidad y flexible a distintos usos.' },
+  { n: 'PROYECTO 03', c: 'Educativo', imgs: [], d: 'Un equipamiento educativo que entiende el aprendizaje como una experiencia espacial. Aulas, patios y circulaciones se mezclan para fomentar la curiosidad y la convivencia.' },
+  { n: 'PROYECTO 04', c: 'Urbano', imgs: [], d: 'Una intervención urbana que recupera el espacio público como lugar de pausa. Con gestos mínimos, el proyecto redefine recorridos, bordes y puntos de encuentro en la ciudad.' },
+  { n: 'PROYECTO 05', c: 'Paisaje', imgs: [], d: 'Un diseño de paisaje que dialoga con la topografía y la vegetación existentes. La forma sigue al terreno para generar sombra, permanencia y un vínculo cercano con la naturaleza.' },
+  { n: 'PROYECTO 06', c: 'Comercial', imgs: [], d: 'Un proyecto comercial donde la forma comunica la marca. Fachada, programa y materialidad construyen una identidad clara, cómoda para el usuario y memorable desde la calle.' },
+  { n: 'PROYECTO 07', c: 'Vivienda', imgs: [], d: 'Una propuesta de vivienda colectiva que equilibra lo privado y lo compartido. Su tipología permite luz, ventilación y espacios comunes pensados para la vida en comunidad.' },
+  { n: 'PROYECTO 08', c: 'Equipamiento', imgs: [], d: 'Un equipamiento que responde a una necesidad concreta del barrio. Su morfología compacta y su estética cercana lo convierten en un punto de referencia accesible y flexible.' }
 ];
 const BRUSH = 'M25.007 729.507C25.007 729.507 136.507 1065.7 290.007 969.007C506.711 832.495 -164.765 175.16 89.5069 44.5066C315.057 -71.3883 462.507 559.507 615.507 515.007C768.507 470.507 615.507 25.0068 615.507 25.0068';
-$('#grid').innerHTML = proyectos.map(([n, c], i) => `
-<a class="p-card" href="#contacto">
+$('#grid').innerHTML = proyectos.map(({ n, c }, i) => `
+<a class="p-card" href="#" role="button" data-i="${i}" aria-label="Ver ${n}">
   <div class="p-img">
     <svg viewBox="0 0 709 1012" preserveAspectRatio="xMidYMid slice">${art(i * 7 + 1, PALS[i % 6], 709, 1012)}</svg>
     <svg viewBox="0 0 709 1012" preserveAspectRatio="xMidYMid slice" style="pointer-events:none;overflow:visible">
@@ -192,6 +200,70 @@ function setupProjects() {
   maskLines($('.end-para'), 'ep').forEach((l, i) => gsap.from(l, { yPercent: 115, duration: .9, delay: i * .1, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.projects-end', start: 'top 70%' } }));
 }
 
+
+/* ---------- Ventana de proyecto con zoom ---------- */
+function setupModal() {
+  const modal = $('#modal'), panel = $('#modalPanel'), stage = $('#zoomStage'), inner = $('#zoomInner');
+  let cur = 0, idx = 0, opener = null, open = false;
+  const VIEWS = 3; // vistas provisionales por proyecto si no hay imágenes
+  const count = p => p.imgs.length || VIEWS;
+  const media = (p, i, thumb) => p.imgs.length
+    ? `<img src="${p.imgs[i]}" alt="${p.n} - imagen ${i + 1}" ${thumb ? '' : 'draggable="false"'}>`
+    : `<svg viewBox="0 0 709 1012" preserveAspectRatio="xMidYMid slice">${art(cur * 7 + 1 + i * 13, PALS[(cur + i * 2) % 6], 709, 1012)}</svg>`;
+
+  function show(i, animate = true) {
+    const p = proyectos[cur], n = count(p);
+    idx = (i + n) % n;
+    stage.classList.remove('zoomed');
+    inner.style.transformOrigin = '50% 50%';
+    inner.innerHTML = media(p, idx);
+    if (animate) gsap.fromTo(inner.firstElementChild, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' });
+    $('#mCount').textContent = `${idx + 1} / ${n}`;
+    $$('.m-thumb').forEach((t, k) => t.classList.toggle('on', k === idx));
+  }
+  function openProject(i, from) {
+    cur = i; opener = from; const p = proyectos[i];
+    $('#mCat').textContent = p.c; $('#mTitle').textContent = p.n; $('#mDesc').textContent = p.d;
+    $('#mMeta').innerHTML = `<dt>Tipología</dt><dd>${p.c}</dd><dt>Año</dt><dd>Por definir</dd><dt>Ubicación</dt><dd>Por definir</dd><dt>Superficie</dt><dd>Por definir</dd>`;
+    $('#mThumbs').innerHTML = Array.from({ length: count(p) }, (_, k) => `<button class="m-thumb" aria-label="Imagen ${k + 1}" data-k="${k}">${media(p, k, true)}</button>`).join('');
+    $$('.m-thumb').forEach(t => t.addEventListener('click', () => show(+t.dataset.k)));
+    $('#mPrev').style.display = $('#mNext').style.display = count(p) > 1 ? '' : 'none';
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); open = true;
+    lenis.stop(); gsap.to('#cursorTag', { opacity: 0, duration: .1 });
+    show(0, false);
+    // zoom desde la tarjeta: la ventana crece desde la posición de la imagen
+    const pr = panel.getBoundingClientRect(), cr = from.querySelector('.p-img').getBoundingClientRect();
+    const inset = `inset(${Math.max(0, cr.top - pr.top)}px ${Math.max(0, pr.right - cr.right)}px ${Math.max(0, pr.bottom - cr.bottom)}px ${Math.max(0, cr.left - pr.left)}px round 12px)`;
+    gsap.fromTo('.modal-bg', { opacity: 0 }, { opacity: 1, duration: .5 });
+    gsap.fromTo(panel, { clipPath: inset }, { clipPath: 'inset(0px 0px 0px 0px round 22px)', duration: .9, ease: 'power4.inOut', clearProps: 'clipPath' });
+    gsap.fromTo(inner.firstElementChild, { scale: 1.25 }, { scale: 1, duration: 1.1, ease: 'power3.out', clearProps: 'transform' });
+    gsap.from('.modal-info > *', { y: 30, opacity: 0, stagger: .08, duration: .7, delay: .45, ease: 'power3.out' });
+    $('.modal-close').focus({ preventScroll: true });
+  }
+  function close() {
+    if (!open) return; open = false;
+    gsap.to(panel, { opacity: 0, y: 40, scale: .97, duration: .35, ease: 'power2.in' });
+    gsap.to('.modal-bg', { opacity: 0, duration: .4, onComplete: () => {
+      modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+      gsap.set(panel, { clearProps: 'all' }); lenis.start(); if (opener) opener.focus({ preventScroll: true });
+    } });
+  }
+  $$('.p-card').forEach(card => card.addEventListener('click', e => { e.preventDefault(); openProject(+card.dataset.i, card); }));
+  $$('[data-close]').forEach(b => b.addEventListener('click', close));
+  $('#mPrev').addEventListener('click', () => show(idx - 1));
+  $('#mNext').addEventListener('click', () => show(idx + 1));
+  addEventListener('keydown', e => {
+    if (!open) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(idx + 1);
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+  });
+  // zoom: clic alterna, el raton mueve el encuadre
+  const origin = e => { const r = stage.getBoundingClientRect(); inner.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; };
+  stage.addEventListener('click', e => { origin(e); stage.classList.toggle('zoomed'); });
+  stage.addEventListener('mousemove', e => { if (stage.classList.contains('zoomed')) origin(e); });
+}
+
 /* ---------- Dimensiones: trazo negro + capas que se abren ---------- */
 function setupServices() {
   maskLines($('#dims .sec-heading'), 'sv').forEach(l => gsap.from(l, { yPercent: 115, duration: .9, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#dims .sec-head', start: 'top 80%' } }));
@@ -244,7 +316,7 @@ function setupButtons() {
 
 /* ---------- Arranque ---------- */
 (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => {
-  setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupProjects(); setupServices(); setupFooter(); setupButtons();
+  setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupProjects(); setupModal(); setupServices(); setupFooter(); setupButtons();
   ScrollTrigger.refresh();
   runLoader();
 });

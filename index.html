@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portafolio de arquitectura</title>
+<title>Why? Studio · Daniela Váquiz</title>
 <meta name="description" content="Portafolio de arquitectura: proyectos, procesos y dimensiones tipológica, estética y morfológica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
   </svg>
   <div class="loader-inner">
     <svg class="loader-ribbon" viewBox="0 0 1000 120" fill="none"><path id="lRibbon" d="M5 70 C 120 10, 200 110, 320 60 S 520 10, 640 70 S 860 110, 995 40" stroke="#FF5400" stroke-width="14" stroke-linecap="round"/></svg>
-    <div class="loader-name"><span>TU NOMBRE</span></div>
+    <div class="loader-name"><span>Why? Studio<small>Daniela Váquiz</small></span></div>
   </div>
 </div>
 
@@ -32,7 +32,7 @@
       <a href="#proyectos" class="nav-pill"><span>Proyectos</span><svg viewBox="0 0 75 36" fill="none"><path d="M3 22C10 5 18 3 25 8C32 14 8 24 15 30C26 40 33 -4 45 3C54 9 30 28 40 33C52 39 62 -4 72 8"/></svg></a>
       <a href="#sobre-mi" class="nav-pill"><span>Sobre mí</span><svg viewBox="0 0 75 36" fill="none"><path d="M3 22C10 5 18 3 25 8C32 14 8 24 15 30C26 40 33 -4 45 3C54 9 30 28 40 33C52 39 62 -4 72 8"/></svg></a>
     </div>
-    <a href="#inicio" class="logo" aria-label="Inicio">TU NOMBRE</a>
+    <a href="#inicio" class="logo" aria-label="Inicio">Why? Studio<small>Daniela Váquiz</small></a>
     <div class="nav-right">
       <span class="nav-timing">Disponible · Prácticas 2027</span>
       <a href="#contacto" class="cta"><span class="cta-text">Contacto</span><span class="cta-arrow"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M5 3h8v8"/></svg></span><i class="cta-fill"></i></a>
@@ -146,8 +146,33 @@
       <div class="f-item"><div class="f-label">Redes</div><a class="f-link" href="#">Instagram</a><a class="f-link" href="#">LinkedIn</a><a class="f-link" href="#">Behance</a></div>
     </div>
   </div>
-  <div class="footer-btm" id="footerBtm">TU NOMBRE</div>
+  <div class="footer-name"><small>Daniela Váquiz · Arquitectura</small><div class="footer-btm" id="footerBtm">Why? Studio</div></div>
 </footer>
+</div>
+
+
+<!-- VENTANA DE PROYECTO -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel" id="modalPanel">
+    <button class="modal-close" data-close aria-label="Cerrar"><span>Cerrar</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="modal-media">
+      <div class="zoom-stage" id="zoomStage"><div class="zoom-inner" id="zoomInner"></div></div>
+      <div class="m-controls">
+        <button class="m-btn" id="mPrev" aria-label="Anterior"><svg viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5"/></svg></button>
+        <span class="m-count" id="mCount"></span>
+        <button class="m-btn" id="mNext" aria-label="Siguiente"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5"/></svg></button>
+        <span class="m-hint">Clic en la imagen para hacer zoom</span>
+      </div>
+    </div>
+    <div class="modal-info">
+      <div class="m-cat" id="mCat"></div>
+      <h3 class="m-title" id="mTitle"></h3>
+      <p class="m-desc" id="mDesc"></p>
+      <dl class="m-meta" id="mMeta"></dl>
+      <div class="m-thumbs" id="mThumbs"></div>
+    </div>
+  </div>
 </div>
 
 <div class="cursor-tag" id="cursorTag">Ver proyecto</div>
