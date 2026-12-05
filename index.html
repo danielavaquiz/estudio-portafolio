@@ -5,45 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portafolio de arquitectura</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<canvas id="confeti"></canvas>
+<div class="barra" id="barra"></div>
+
 <header class="menu">
   <nav><a href="#proyectos">proyectos</a><a href="#sobre-mi">sobre mí</a></nav>
-  <a class="nombre" href="#inicio">TU NOMBRE</a>
-  <a class="contacto" href="#contacto">Contacto</a>
+  <a class="nombre" href="#inicio" id="nombre">TU NOMBRE<span>✺</span></a>
+  <a class="contacto imán" href="#contacto">Contacto</a>
 </header>
 
-<section id="inicio" class="hero">
+<!-- 1 · HERO -->
+<section id="inicio" class="hero" data-bg="#fff8ee" data-fg="#111">
+  <svg class="trazo t-a" viewBox="0 0 300 60"><path d="M5 40 C 60 5, 110 70, 160 30 S 260 10, 295 35"/></svg>
+  <svg class="trazo t-b" viewBox="0 0 120 120"><path d="M10 60 C 10 10, 110 10, 110 60 S 20 115, 30 70"/></svg>
+  <svg class="trazo t-c" viewBox="0 0 200 40"><path d="M5 20 L40 5 L75 35 L110 5 L145 35 L195 12"/></svg>
+
   <h1 class="titular" aria-label="Arquitectura con carácter">
     <span class="linea">Arquitectura</span>
     <span class="linea">con <em>carácter</em></span>
   </h1>
-  <span class="tag t1">Tipológica</span>
-  <span class="tag t2">Estética</span>
-  <span class="tag t3">Morfológica</span>
+  <p class="sub">Portafolio · Estudiante de arquitectura</p>
+
+  <span class="tag t1" data-drag>Tipológica</span>
+  <span class="tag t2" data-drag>Estética</span>
+  <span class="tag t3" data-drag>Morfológica</span>
+  <span class="sticker s1">arrástrame<br>✦</span>
+  <div class="scrolldown">scroll ↓</div>
 </section>
 
-<section id="sobre-mi" class="sobre">
-  <p class="scroll-words">Soy estudiante de arquitectura y me interesa entender cómo el espacio, la forma y la tipología se encuentran para contar una historia. Cada proyecto es una pregunta sobre cómo habitamos.</p>
+<!-- 2 · FRANJAS -->
+<section class="franjas">
+  <div class="franja f1"><div class="pista"><span>DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ </span><span>DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ DISEÑO ✺ FORMA ✺ COLOR ✺ ESPACIO ✺ TIPOLOGÍA ✺ </span></div></div>
+  <div class="franja f2"><div class="pista inv"><span>ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ </span><span>ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ ARQUITECTURA ✦ JUEGO ✦ ESTÉTICA ✦ MORFOLOGÍA ✦ </span></div></div>
 </section>
 
-<section id="proyectos" class="proyectos">
-  <h2>Proyectos</h2>
+<!-- 3 · PORTADA QUE SE EXPANDE -->
+<section class="portada-wrap" id="portadaWrap" data-bg="#fff8ee" data-fg="#111">
+  <div class="portada-sticky">
+    <div class="portada" id="portada">
+      <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+        <rect width="800" height="500" fill="#2f4bff"/>
+        <circle cx="620" cy="130" r="90" fill="#ffd23f"/>
+        <rect x="80" y="220" width="180" height="280" fill="#ff6fb5"/>
+        <rect x="260" y="140" width="150" height="360" fill="#3ddc97"/>
+        <path d="M410 500 V250 A110 110 0 0 1 630 250 V500Z" fill="#ff7a3d"/>
+        <rect x="630" y="300" width="170" height="200" fill="#a78bfa"/>
+        <g fill="#fff8ee"><rect x="105" y="250" width="30" height="40"/><rect x="155" y="250" width="30" height="40"/><rect x="105" y="320" width="30" height="40"/><rect x="155" y="320" width="30" height="40"/><rect x="285" y="170" width="28" height="36"/><rect x="335" y="170" width="28" height="36"/><rect x="285" y="240" width="28" height="36"/><rect x="335" y="240" width="28" height="36"/></g>
+      </svg>
+      <h2 class="portada-txt">Proyecto<br>destacado</h2>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · SOBRE MÍ -->
+<section id="sobre-mi" class="sobre" data-bg="#111" data-fg="#fff">
+  <p class="scroll-words">Soy estudiante de arquitectura y me interesa entender cómo el espacio, la forma y la tipología se encuentran para contar una historia. Cada proyecto es una pregunta sobre cómo habitamos, y me gusta responderla con color, juego y mucha curiosidad.</p>
+</section>
+
+<!-- 5 · SILUETAS -->
+<section class="calle" id="calle" data-bg="#ffd23f" data-fg="#111">
+  <h2 class="calle-t">¡vamos a<br>caminar!</h2>
+  <div class="acera"></div>
+</section>
+
+<!-- 6 · PROYECTOS -->
+<section id="proyectos" class="proyectos" data-bg="#ff6fb5" data-fg="#111">
+  <h2 class="gran">Proyectos<sup>08</sup></h2>
   <div class="grid" id="grid"></div>
 </section>
 
-<section class="dimensiones">
-  <div class="dim"><h3>Tipológica</h3><p>Cómo se organiza y se clasifica el espacio según su uso y su lógica.</p></div>
-  <div class="dim"><h3>Estética</h3><p>La búsqueda de color, ritmo y expresión que da identidad a cada obra.</p></div>
-  <div class="dim"><h3>Morfológica</h3><p>La forma como resultado: volumen, proporción y relación con el entorno.</p></div>
+<!-- 7 · DIMENSIONES -->
+<section class="dimensiones" id="dims">
+  <div class="dim-stick">
+    <div class="dim d1"><span class="num">01</span><h3>Tipológica</h3><p>Cómo se organiza y se clasifica el espacio según su uso y su lógica.</p></div>
+    <div class="dim d2"><span class="num">02</span><h3>Estética</h3><p>La búsqueda de color, ritmo y expresión que da identidad a cada obra.</p></div>
+    <div class="dim d3"><span class="num">03</span><h3>Morfológica</h3><p>La forma como resultado: volumen, proporción y relación con el entorno.</p></div>
+  </div>
 </section>
 
-<footer id="contacto" class="cierre">
-  <h2>Hablemos</h2>
-  <a href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a>
-  <p>Instagram · LinkedIn</p>
+<!-- 8 · CONTACTO -->
+<footer id="contacto" class="cierre" data-bg="#2f4bff" data-fg="#fff">
+  <h2 class="gran">¡Hablemos!</h2>
+  <a class="mail imán" href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a>
+  <p class="redes"><a href="#">Instagram</a> · <a href="#">LinkedIn</a> · <a href="#">Behance</a></p>
+  <p class="pista-juego">psst… toca el fondo para lanzar confeti 🎉</p>
+  <small>© 2026 · Hecho con color</small>
 </footer>
 
 <div class="cursor-tag" id="cursorTag">Ver proyecto</div>
