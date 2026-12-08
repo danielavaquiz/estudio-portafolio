@@ -77,7 +77,7 @@ body.loading{overflow:hidden}
 .hero-wrap{position:relative;background:linear-gradient(180deg,var(--pink) 73%,var(--secondary));padding-top:7rem;overflow:hidden;display:flex;flex-direction:column;align-items:center}
 .hero-text{position:relative;max-width:64rem;margin-bottom:2.5rem;padding:0 1rem;z-index:3}
 .heading{font-family:var(--display);color:var(--primary);text-align:center;text-transform:uppercase;font-size:clamp(3.2rem,9vw,8.5rem);line-height:.85;font-weight:400}
-.hero-line-mask{display:block;overflow:hidden;padding:.04em 0}
+.hero-line-mask{display:block;overflow:hidden;padding:.24em 0 .04em;margin-top:-.2em}
 .p-one{position:absolute;top:42%;left:-8%;transform:rotate(-7deg)}
 .p-two{position:absolute;z-index:3;top:-9%;right:38%;transform:rotate(3deg)}
 .p-three{position:absolute;bottom:-12%;right:-4%;transform:rotate(-5deg)}
@@ -116,7 +116,7 @@ body.loading{overflow:hidden}
 .projects{padding:8rem 1.125rem 6rem;background:var(--secondary)}
 .sec-head{display:flex;flex-direction:column;align-items:center;margin-bottom:4rem;text-align:center}
 .sec-heading{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3rem,7.5vw,7rem);line-height:.85;max-width:6em}
-.sec-heading .hl-mask{display:block;overflow:hidden;padding:.04em 0}
+.sec-heading .hl-mask{display:block;overflow:hidden;padding:.24em 0 .04em;margin-top:-.2em}
 .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 2rem}
 .p-card{display:flex;flex-direction:column;cursor:pointer}
 .p-img{position:relative;aspect-ratio:709/1012;overflow:hidden}

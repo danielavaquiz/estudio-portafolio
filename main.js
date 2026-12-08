@@ -74,7 +74,7 @@ showTrack.innerHTML = mkSlides() + mkSlides() + mkSlides();
 /* ---------- utilidades ---------- */
 const maskLines = (el, cls) => {
   const split = new SplitText(el, { type: 'lines', linesClass: cls });
-  split.lines.forEach(l => { const m = document.createElement('span'); m.className = cls + '-mask hl-mask'; m.style.cssText = 'display:block;overflow:hidden;padding:.04em 0'; l.parentNode.insertBefore(m, l); m.appendChild(l); });
+  split.lines.forEach(l => { const m = document.createElement('span'); m.className = cls + '-mask hl-mask'; m.style.cssText = 'display:block;overflow:hidden;padding:.24em 0 .04em;margin-top:-.2em'; l.parentNode.insertBefore(m, l); m.appendChild(l); });
   return split.lines;
 };
 
