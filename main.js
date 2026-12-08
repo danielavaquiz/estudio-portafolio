@@ -293,11 +293,6 @@ function setupProjects() {
     card.addEventListener('mouseleave', () => { tl.timeScale(1.6).reverse(); gsap.to(tag, { opacity: 0, scale: .5, duration: .2 }); });
     card.addEventListener('mousemove', e => { qx(e.clientX); qy(e.clientY); });
   });
-
-  const end = $$('.projects-end .pill');
-  gsap.set(end, { opacity: 0, scale: .5 });
-  gsap.to(end, { opacity: 1, scale: 1, stagger: .18, duration: .6, ease: 'back.out(2.5)', scrollTrigger: { trigger: '.projects-end', start: 'top 60%' } });
-  maskLines($('.end-para'), 'ep').forEach((l, i) => gsap.from(l, { yPercent: 115, duration: .9, delay: i * .1, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.projects-end', start: 'top 70%' } }));
 }
 
 
