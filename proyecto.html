@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto · Why? Studio</title>
+<meta name="description" content="Proyecto de arquitectura de Daniela Váquiz · Why? Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proyecto.css">
+</head>
+<body class="pj-body">
+
+<!-- Elementos de navegación permanentes -->
+<a class="pj-back" href="index.html?volver#proyectos" data-nav aria-label="Volver al menú principal">
+  <svg viewBox="0 0 16 16" fill="none"><path d="M10 2.5 4.5 8 10 13.5"/></svg>
+  <span class="pj-back-t">Menú principal</span>
+</a>
+<a class="pj-contact" href="index.html?volver#contacto" data-nav>
+  <span>Contacto</span>
+  <svg viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M5 3h8v8"/></svg>
+</a>
+
+<main id="pj"></main>
+<noscript><p style="padding:6rem 2rem;font-family:sans-serif">Este sitio necesita JavaScript para mostrar los proyectos. <a href="index.html">Volver al inicio</a></p></noscript>
+
+<div class="curtain" id="curtain" aria-hidden="true"><span id="curtainTxt"></span></div>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Imagen ampliada">
+  <button class="lb-close" id="lbClose" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" draggable="false"></div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="proyectos-data.js"></script>
+<script src="proyecto.js"></script>
+</body>
+</html>
