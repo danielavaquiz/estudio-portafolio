@@ -13,3 +13,8 @@ Ante cualquier duda sobre si un cambio es "fuerte", preguntar antes de hacerlo.
 - Complementarios: verde `#5bb086`, celestito `#8aaec7`.
 - Neutros: crema `#fdf8f5` / `#f8eee8` y negro para texto. Fondos suaves = tinte del celestito (`#dbe5ec`).
 Usar siempre estos códigos; definidos como variables al inicio de `styles.css` y constantes en `main.js`.
+
+## Logotipos e intro (no modificar)
+- `img/logo-principal.webp`: logotipo principal, protagonista de la intro de la puerta. No redibujarlo, deformarlo ni cambiar sus colores. La puerta se construye recortando el propio logotipo.
+- `img/logo-secundario-azul.png` / `logo-secundario-blanco.png`: logotipo secundario (extraído de la hoja de identidad con transparencia). Se usa en el menú.
+- La intro vive en `main.js` (`runIntro`) y en la sección "intro: puerta" de `styles.css`. Se puede saltar con el botón o con Esc, y con `#sin-intro` en la dirección.

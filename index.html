@@ -12,16 +12,26 @@
 </head>
 <body>
 
-<!-- LOADER -->
-<div class="loader" id="loader">
-  <svg class="loader-bg" viewBox="0 0 1500 1093" preserveAspectRatio="xMidYMid slice" fill="none">
-    <path id="lbOrange" d="M1500 0C687.437 32.0206 767.477 1069.1 4.43e-05 1093" stroke="#de592f" stroke-width="1000" stroke-linecap="round"/>
-    <path id="lbPink" d="M0 0C812.563 32.0206 732.523 1069.1 1500 1093" stroke="#dbe5ec" stroke-width="3000" stroke-linecap="round"/>
-  </svg>
-  <div class="loader-inner">
-    <svg class="loader-ribbon" viewBox="0 0 1000 120" fill="none"><path id="lRibbon" d="M5 70 C 120 10, 200 110, 320 60 S 520 10, 640 70 S 860 110, 995 40" stroke="#de592f" stroke-width="14" stroke-linecap="round"/></svg>
-    <div class="loader-name"><span>Why? Studio<small>Daniela Váquiz</small></span></div>
+<!-- INTRO: el logotipo principal funciona como una puerta -->
+<noscript><style>.intro{display:none!important}body.loading{overflow:auto!important}</style></noscript>
+<div class="intro" id="intro" role="dialog" aria-label="Pantalla de bienvenida">
+  <div class="cam" id="cam">
+    <div class="world" id="world">
+      <div class="wall" id="wall"></div>
+      <div class="glow" id="glow"></div>
+      <img class="frame" id="frame" src="img/logo-principal.webp" alt="" draggable="false">
+      <div class="leaf" id="leaf"><img src="img/logo-principal.webp" alt="" draggable="false"></div>
+      <span class="knob-ring" id="knobRing"></span>
+      <div class="fx" id="fx"></div>
+      <button class="door-hit" id="doorHit" aria-label="Tocar la puerta de Why? Studio para entrar"></button>
+    </div>
   </div>
+  <p class="intro-hint" id="introHint">Toca la puerta</p>
+  <button class="intro-btn intro-sound" id="introSound" aria-pressed="false" aria-label="Silenciar sonido">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>
+    <span id="introSoundTxt">Sonido</span>
+  </button>
+  <button class="intro-btn intro-skip" id="introSkip">Saltar intro <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l6 5-6 5M10 3l6 5-6 5"/></svg></button>
 </div>
 
 <div class="page">
@@ -32,7 +42,7 @@
       <a href="#proyectos" class="nav-pill"><span>Proyectos</span><svg viewBox="0 0 75 36" fill="none"><path d="M3 22C10 5 18 3 25 8C32 14 8 24 15 30C26 40 33 -4 45 3C54 9 30 28 40 33C52 39 62 -4 72 8"/></svg></a>
       <a href="#sobre-mi" class="nav-pill"><span>Sobre mí</span><svg viewBox="0 0 75 36" fill="none"><path d="M3 22C10 5 18 3 25 8C32 14 8 24 15 30C26 40 33 -4 45 3C54 9 30 28 40 33C52 39 62 -4 72 8"/></svg></a>
     </div>
-    <a href="#inicio" class="logo" aria-label="Inicio">Why? Studio<small>Daniela Váquiz</small></a>
+    <a href="#inicio" class="logo" aria-label="Why Studio? · Daniela Váquiz · Inicio"><img src="img/logo-secundario-azul.png" alt="Why Studio?"><small>Daniela Váquiz</small></a>
     <div class="nav-right">
       <span class="nav-timing">Disponible · Prácticas 2027</span>
       <a href="#contacto" class="cta"><span class="cta-text">Contacto</span><span class="cta-arrow"><svg viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M5 3h8v8"/></svg></span><i class="cta-fill"></i></a>

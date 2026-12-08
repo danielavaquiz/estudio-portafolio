@@ -86,21 +86,127 @@ const maskLines = (el, cls) => {
   return split.lines;
 };
 
-/* ---------- Loader ---------- */
-function runLoader() {
-  const done = () => { document.body.classList.remove('loading'); $('#loader').style.display = 'none'; lenis.start(); document.dispatchEvent(new Event('ready')); };
-  if (reduce) return done();
+/* ---------- Intro: el logotipo principal es una puerta ---------- */
+const INTRO_SOLO_PRIMERA_VISITA = false; // true = solo se muestra una vez por sesión
+function runIntro() {
+  const intro = $('#intro'), cam = $('#cam'), world = $('#world'), leaf = $('#leaf'), frame = $('#frame'), wall = $('#wall'), glow = $('#glow');
+  const fx = $('#fx'), hint = $('#introHint'), ring = $('#knobRing'), hit = $('#doorHit');
+  let finished = false, started = false, tl = null, idle = null;
+
+  const finish = () => {
+    if (finished) return; finished = true;
+    intro.classList.add('done'); document.body.classList.remove('loading');
+    lenis.start(); lenis.scrollTo(0, { immediate: true });
+    document.dispatchEvent(new Event('ready'));
+  };
+  const seen = INTRO_SOLO_PRIMERA_VISITA && sessionStorage.getItem('introVista');
+  if (reduce || seen || location.hash === '#sin-intro') { intro.classList.add('done'); finished = true; document.body.classList.remove('loading'); lenis.start(); document.dispatchEvent(new Event('ready')); return; }
   document.body.classList.add('loading');
-  const bgs = ['#lbOrange', '#lbPink'];
-  gsap.set(bgs, { drawSVG: '0% 100%', strokeWidth: 3000 });
-  gsap.set('#lRibbon', { drawSVG: '0%' });
-  const tl = gsap.timeline({ onComplete: done });
-  tl.to('.loader-name span', { y: 0, duration: .9, ease: 'power4.out' }, .2)
-    .to('#lRibbon', { drawSVG: '100%', duration: 1.1, ease: 'power2.inOut' }, .3)
-    .to('.loader-inner', { yPercent: -30, opacity: 0, duration: .5, ease: 'power2.in' }, 1.7)
-    .to('#lbPink', { strokeWidth: 0, drawSVG: '100% 100%', duration: 1.1, ease: 'power3.inOut' }, 1.8)
-    .to('#lbOrange', { strokeWidth: 0, drawSVG: '100% 100%', duration: 1.1, ease: 'power3.inOut' }, 2.05);
-  setTimeout(() => { if ($('#loader').style.display !== 'none') done(); }, 8000);
+  if (INTRO_SOLO_PRIMERA_VISITA) sessionStorage.setItem('introVista', '1');
+
+  /* encuadre: el arco del logotipo (602 x 890) centrado y ajustado a la pantalla */
+  let S = 1;
+  const fit = () => { if (started) return; S = Math.min(innerWidth * .82 / 602, innerHeight * .78 / 890); gsap.set(cam, { scale: S, x: 60 * (1 - S), y: -110 * (1 - S), transformOrigin: '-60px 110px' }); };
+  gsap.set(leaf, { transformOrigin: '373px 0px' });
+  fit(); addEventListener('resize', fit);
+
+  /* entrada suave + respiración mientras espera */
+  gsap.from(world, { opacity: 0, scale: .94, duration: 1.1, ease: 'power3.out' });
+  idle = gsap.to(world, { scale: 1.012, duration: 2.6, delay: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  hit.addEventListener('mouseenter', () => { if (!started) gsap.to(leaf, { rotationY: -2.2, duration: .5, ease: 'power2.out', overwrite: 'auto' }); });
+  hit.addEventListener('mouseleave', () => { if (!started) gsap.to(leaf, { rotationY: 0, duration: .5, ease: 'power2.out', overwrite: 'auto' }); });
+
+  /* ---- sonido sintetizado (sin archivos), con opción de silenciar ---- */
+  let actx = null, master = null, muted = false;
+  const audio = () => { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); master = actx.createGain(); master.gain.value = .8; master.connect(actx.destination); } if (actx.state === 'suspended') actx.resume(); return actx; };
+  const noise = (dur) => { const b = actx.createBuffer(1, Math.ceil(actx.sampleRate * dur), actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = actx.createBufferSource(); s.buffer = b; return s; };
+  const sonidoGolpe = (v = 1) => {
+    if (muted || !audio()) return; const t = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(185, t); o.frequency.exponentialRampToValueAtTime(52, t + .13);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.95 * v, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .26);
+    o.connect(g).connect(master); o.start(t); o.stop(t + .28);
+    const n = noise(.08), f = actx.createBiquadFilter(), ng = actx.createGain(); f.type = 'lowpass'; f.frequency.value = 1100;
+    ng.gain.setValueAtTime(.5 * v, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .07);
+    n.connect(f).connect(ng).connect(master); n.start(t);
+  };
+  const sonidoApertura = () => {
+    if (muted || !audio()) return; const t = actx.currentTime;
+    const o = actx.createOscillator(), f = actx.createBiquadFilter(), g = actx.createGain(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(240, t + 1.1); f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 6;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.06, t + .25); g.gain.linearRampToValueAtTime(.0001, t + 1.2);
+    o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + 1.3);
+  };
+  const sonidoEntrada = () => {
+    if (muted || !audio()) return; const t = actx.currentTime;
+    const n = noise(1.8), f = actx.createBiquadFilter(), g = actx.createGain(); f.type = 'bandpass'; f.Q.value = .7;
+    f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(2400, t + 1.6);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.22, t + 1.1); g.gain.linearRampToValueAtTime(.0001, t + 1.8);
+    n.connect(f).connect(g).connect(master); n.start(t);
+  };
+  const btnSound = $('#introSound');
+  btnSound.addEventListener('click', () => { muted = !muted; btnSound.setAttribute('aria-pressed', muted); btnSound.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar sonido'); $('#introSoundTxt').textContent = muted ? 'Silencio' : 'Sonido'; });
+
+  /* ---- efectos de cada golpe: onda + polvo, en el punto tocado ---- */
+  let tx = 574, ty = 520;
+  const golpeFx = () => {
+    const ondas = document.createElement('i'); ondas.style.cssText = `left:${tx - 40}px;top:${ty - 40}px;width:80px;height:80px;border:4px solid #fdf8f5`;
+    fx.appendChild(ondas);
+    gsap.fromTo(ondas, { scale: .2, opacity: .9 }, { scale: 3.2, opacity: 0, duration: .7, ease: 'power2.out', onComplete: () => ondas.remove() });
+    for (let i = 0; i < 9; i++) {
+      const p = document.createElement('i'), s = 5 + Math.random() * 9;
+      p.style.cssText = `left:${tx}px;top:${ty}px;width:${s}px;height:${s}px;background:${['#fdf8f5', '#e4a052', '#8aaec7'][i % 3]}`;
+      fx.appendChild(p);
+      gsap.to(p, { x: (Math.random() - .5) * 220, y: (Math.random() - .3) * 200, opacity: 0, scale: .2, duration: .8 + Math.random() * .4, ease: 'power3.out', onComplete: () => p.remove() });
+    }
+  };
+  const golpe = (v = 1) => {
+    sonidoGolpe(v); golpeFx();
+    gsap.fromTo(leaf, { rotationY: 0 }, { rotationY: -3.2 * v, duration: .05, yoyo: true, repeat: 3, ease: 'sine.inOut', overwrite: 'auto' });
+    gsap.fromTo(world, { x: 0, rotation: 0 }, { x: (Math.random() < .5 ? -1 : 1) * 5 * v, rotation: .35 * v, duration: .05, yoyo: true, repeat: 3, ease: 'sine.inOut', onComplete: () => gsap.set(world, { x: 0, rotation: 0 }) });
+    gsap.fromTo(leaf.firstElementChild, { filter: 'brightness(1.18)' }, { filter: 'brightness(1)', duration: .35, ease: 'power2.out' });
+  };
+
+  /* ---- secuencia completa ---- */
+  const abrir = (cx, cy) => {
+    if (started) return; started = true;
+    audio(); idle.kill(); gsap.set(world, { scale: 1 });
+    hit.disabled = true; hit.style.cursor = 'default';
+    // punto del golpe en coordenadas del logotipo
+    if (cx != null) { const r = world.getBoundingClientRect(), k = r.width / 1426; tx = Math.min(760, Math.max(390, (cx - r.left) / k)); ty = Math.min(880, Math.max(170, (cy - r.top) / k)); }
+    hint.classList.add('gone'); ring.classList.add('gone');
+    intro.classList.add('open'); // el fondo de la pantalla ya es el muro con la puerta recortada
+
+    const kx = innerWidth / (400 * S), ky = innerHeight / (620 * S), K = 1.3 * Math.max(kx, ky);
+    tl = gsap.timeline({ onComplete: finish });
+    tl.call(() => golpe(.8), null, 0).call(() => golpe(1), null, .38).call(() => golpe(1.15), null, .9)
+      // la puerta cruje y se abre hacia nosotros desde su bisagra
+      .call(sonidoApertura, null, 1.45)
+      .to(leaf, { rotationY: -7, duration: .35, ease: 'power2.out' }, 1.4)
+      .to(leaf, { rotationY: -104, duration: 1.35, ease: 'power2.inOut' }, 1.75)
+      .to(leaf.firstElementChild, { filter: 'brightness(.7)', duration: 1.35, ease: 'power1.inOut' }, 1.75)
+      .fromTo(glow, { filter: 'brightness(.9)' }, { filter: 'brightness(1.12)', duration: 1.35, ease: 'sine.inOut' }, 1.75)
+      // cámara: atravesamos el umbral
+      .call(sonidoEntrada, null, 2.4)
+      .to(cam, { scale: S * K, x: 60, y: -110, duration: 1.9, ease: 'power2.in' }, 2.4)
+      .to(glow, { opacity: 0, duration: .8, ease: 'power1.inOut' }, 3.5)
+      .call(() => document.dispatchEvent(new Event('ready')), null, 3.6)
+      .to([wall, frame, leaf], { opacity: 0, duration: .55, ease: 'power1.inOut' }, 3.8);
+  };
+  hit.addEventListener('click', e => abrir(e.detail ? e.clientX : null, e.detail ? e.clientY : null));
+
+  /* ---- saltar intro: la página principal carga igual ---- */
+  const saltar = () => {
+    if (finished) return;
+    if (tl) tl.kill(); if (idle) idle.kill(); started = true; finished = true;
+    gsap.killTweensOf([world, leaf, cam, glow, wall, frame]);
+    document.body.classList.remove('loading'); lenis.start();
+    document.dispatchEvent(new Event('ready'));
+    gsap.to(intro, { opacity: 0, duration: .6, ease: 'power2.out', onComplete: () => intro.classList.add('done') });
+  };
+  $('#introSkip').addEventListener('click', saltar);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !finished) saltar(); });
+  addEventListener('pagehide', () => { if (actx) actx.close(); });
 }
 
 /* ---------- Hero ---------- */
@@ -319,5 +425,5 @@ function setupButtons() {
 (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => {
   setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupProjects(); setupModal(); setupServices(); setupFooter(); setupButtons();
   ScrollTrigger.refresh();
-  runLoader();
+  runIntro();
 });
