@@ -322,7 +322,7 @@ function setupFooter() {
   const heads = $$('.footer-heading'); const inner = heads.map(h => { const m = document.createElement('span'); m.className = 'fh-mask'; const s = document.createElement('span'); s.style.display = 'block'; s.innerHTML = h.innerHTML; h.innerHTML = ''; m.appendChild(s); h.appendChild(m); return s; });
   gsap.set(inner, { yPercent: 115, opacity: 0 });
   gsap.to(inner, { yPercent: 0, opacity: 1, duration: .8, stagger: .1, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.footer', start: 'top 80%' } });
-  gsap.from('.footer-sub,.f-item', { y: 30, opacity: 0, stagger: .1, duration: .8, scrollTrigger: { trigger: '.footer', start: 'top 70%' } });
+  gsap.from('.f-item', { y: 30, opacity: 0, stagger: .1, duration: .8, scrollTrigger: { trigger: '.footer', start: 'top 70%' } });
 
   const logo = $('#footerBtm'); let bounced = false;
   gsap.set(logo, { scaleY: .15 });
@@ -334,6 +334,23 @@ function setupFooter() {
         gsap.to(logo, { scaleY: Math.max(.15, Math.min(base, 1.4)), duration: .1, ease: 'power1.out', overwrite: 'auto' }); }
     },
     onLeaveBack: () => { bounced = false; gsap.to(logo, { scaleY: .15, duration: .25, overwrite: 'auto' }); } });
+}
+
+/* ---------- Formulario de mensaje: abre el correo con el mensaje listo para enviar ---------- */
+const CORREO_CONTACTO = 'danivaquiz@gmail.com';
+function setupForm() {
+  const f = $('#msgForm'), st = $('#msgStatus'); if (!f) return;
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(f), nombre = (d.get('nombre') || '').trim(), correo = (d.get('correo') || '').trim(), msg = (d.get('mensaje') || '').trim();
+    let ok = true;
+    $$('input,textarea', f).forEach(el => { const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())); el.classList.toggle('bad', bad); if (bad) ok = false; });
+    if (!ok) { st.textContent = 'Completa tu nombre, un correo válido y el mensaje.'; return; }
+    const body = `${msg}\n\n—\n${nombre}\n${correo}`;
+    location.href = `mailto:${CORREO_CONTACTO}?subject=${encodeURIComponent('Mensaje desde el portafolio · ' + nombre)}&body=${encodeURIComponent(body)}`;
+    st.textContent = 'Se abrirá tu app de correo con el mensaje listo. Solo falta enviarlo.';
+  });
+  $$('input,textarea', f).forEach(el => el.addEventListener('input', () => el.classList.remove('bad')));
 }
 
 /* ---------- Botones y menú ---------- */
@@ -348,7 +365,7 @@ function setupButtons() {
 
 /* ---------- Arranque ---------- */
 (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => {
-  setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupProjects(); setupServices(); setupFooter(); setupButtons();
+  setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupProjects(); setupServices(); setupFooter(); setupButtons(); setupForm();
   ScrollTrigger.refresh();
   runIntro();
   if (VOLVER) { // regresar a la sección desde la que se salió

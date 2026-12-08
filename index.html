@@ -137,11 +137,17 @@
       <h2 class="footer-heading">¿HABLAMOS</h2>
       <h2 class="footer-heading">DE TU</h2>
       <h2 class="footer-heading">PROYECTO?</h2>
-      <p class="footer-sub">O simplemente di hola.</p>
     </div>
     <div class="footer-right">
-      <div class="f-item"><div class="f-label">Contacto</div><a class="f-link" href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a></div>
-      <div class="f-item"><div class="f-label">Redes</div><a class="f-link" href="#">Instagram</a><a class="f-link" href="#">LinkedIn</a><a class="f-link" href="#">Behance</a></div>
+      <div class="f-item"><div class="f-label">Contacto</div><a class="f-link" href="mailto:danivaquiz@gmail.com">danivaquiz@gmail.com</a></div>
+      <form class="f-form" id="msgForm" novalidate>
+        <div class="f-label">Escríbeme un mensaje</div>
+        <label class="f-field"><span>Nombre</span><input type="text" name="nombre" autocomplete="name" required></label>
+        <label class="f-field"><span>Tu correo</span><input type="email" name="correo" autocomplete="email" required></label>
+        <label class="f-field"><span>Mensaje</span><textarea name="mensaje" rows="4" required></textarea></label>
+        <button class="f-send" type="submit"><span>Enviar mensaje</span><svg viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M5 3h8v8"/></svg></button>
+        <p class="f-status" id="msgStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
   <div class="footer-name"><small>Daniela Váquiz · Arquitectura</small><div class="footer-btm" id="footerBtm">Why? Studio</div></div>
