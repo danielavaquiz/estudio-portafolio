@@ -4,7 +4,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(pointer: coarse)').matches;
-const PRIMARY = '#ff5400', WHITE = '#fdf8f5', SECOND = '#f8eee8', ACCENT = '#f9e2e1', BLACK = '#000';
+const PRIMARY = '#de592f', BLUE = '#276ab8', AMBER = '#e4a052', GREEN = '#5bb086', SKY = '#8aaec7';
+const WHITE = '#fdf8f5', BLACK = '#000';
 
 /* ---------- Lenis (scroll suave) ---------- */
 const lenis = new Lenis({ duration: isTouch ? 1 : 1.4, wheelMultiplier: .85, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
@@ -20,8 +21,8 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 /* ---------- Ilustraciones provisionales (reemplazar por fotos) ---------- */
 function rng(seed) { let s = seed * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
 const PALS = [
-  [PRIMARY, BLACK, WHITE, ACCENT], [BLACK, PRIMARY, ACCENT, WHITE], [ACCENT, PRIMARY, BLACK, WHITE],
-  [WHITE, BLACK, PRIMARY, ACCENT], [PRIMARY, ACCENT, BLACK, WHITE], [SECOND, PRIMARY, BLACK, ACCENT]
+  [PRIMARY, BLUE, WHITE, AMBER], [BLUE, PRIMARY, SKY, WHITE], [SKY, BLUE, PRIMARY, WHITE],
+  [WHITE, BLUE, GREEN, AMBER], [AMBER, PRIMARY, BLUE, WHITE], [GREEN, BLUE, WHITE, SKY]
 ];
 function art(seed, pal, w, h) {
   const r = rng(seed + 3); let out = `<rect width="${w}" height="${h}" fill="${pal[0]}"/>`;
@@ -150,7 +151,7 @@ function setupAbout() {
   const para = $('#aboutPara'); const pills = $$('.about .pill');
   const split = new SplitText(para, { type: 'chars,words', charsClass: 'about-char' });
   const chars = split.chars;
-  gsap.set(chars, { color: 'rgba(255,84,0,.45)' });
+  gsap.set(chars, { color: 'rgba(222,89,47,.45)' });
   gsap.set(pills, { opacity: 0, scale: .6, y: 24 });
   const dist = () => innerWidth < 480 ? 1150 : innerWidth < 992 ? 1550 : 2200;
   const tl = gsap.timeline({ scrollTrigger: { trigger: '.about', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
