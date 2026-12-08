@@ -118,7 +118,8 @@ function runIntro() {
 
   /* ---- sonido sintetizado (sin archivos), con opción de silenciar ---- */
   let actx = null, master = null, muted = false;
-  const audio = () => { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); master = actx.createGain(); master.gain.value = .8; master.connect(actx.destination); } if (actx.state === 'suspended') actx.resume(); return actx; };
+  const audio = () => { try { return audio_(); } catch (e) { muted = true; return null; } };
+  const audio_ = () => { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); master = actx.createGain(); master.gain.value = .8; master.connect(actx.destination); } if (actx.state === 'suspended') actx.resume(); return actx; };
   const noise = (dur) => { const b = actx.createBuffer(1, Math.ceil(actx.sampleRate * dur), actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = actx.createBufferSource(); s.buffer = b; return s; };
   const sonidoGolpe = (v = 1) => {
     if (muted || !audio()) return; const t = actx.currentTime;
