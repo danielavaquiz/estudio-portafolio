@@ -365,7 +365,7 @@ function setupButtons() {
 
 /* ---------- Arranque ---------- */
 (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).then(() => {
-  setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupProjects(); setupServices(); setupFooter(); setupButtons(); setupForm();
+  setupHero(); setupMarquee(); setupAbout(); setupShowcase(); setupServices(); setupProjects(); setupFooter(); setupButtons(); setupForm();
   ScrollTrigger.refresh();
   runIntro();
   if (VOLVER) { // regresar a la sección desde la que se salió
