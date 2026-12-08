@@ -89,7 +89,7 @@ const maskLines = (el, cls) => {
 /* ---------- Intro: el logotipo principal es una puerta ---------- */
 const INTRO_SOLO_PRIMERA_VISITA = false; // true = solo se muestra una vez por sesión
 function runIntro() {
-  const intro = $('#intro'), cam = $('#cam'), world = $('#world'), leaf = $('#leaf'), frame = $('#frame'), wall = $('#wall'), glow = $('#glow');
+  const intro = $('#intro'), cam = $('#cam'), world = $('#world'), leaf = $('#leaf'), frame = $('#frame'), wall = $('#wall');
   const fx = $('#fx'), hint = $('#introHint'), ring = $('#knobRing'), hit = $('#doorHit');
   let finished = false, started = false, tl = null, idle = null;
 
@@ -182,16 +182,15 @@ function runIntro() {
     tl = gsap.timeline({ onComplete: finish });
     tl.call(() => golpe(.8), null, 0).call(() => golpe(1), null, .38).call(() => golpe(1.15), null, .9)
       // la puerta cruje y se abre hacia nosotros desde su bisagra
+      // la página principal empieza a verse (y a animarse) desde que se abre la puerta
+      .call(() => document.dispatchEvent(new Event('ready')), null, 1.7)
       .call(sonidoApertura, null, 1.45)
       .to(leaf, { rotationY: -7, duration: .35, ease: 'power2.out' }, 1.4)
       .to(leaf, { rotationY: -104, duration: 1.35, ease: 'power2.inOut' }, 1.75)
       .to(leaf.firstElementChild, { filter: 'brightness(.7)', duration: 1.35, ease: 'power1.inOut' }, 1.75)
-      .fromTo(glow, { filter: 'brightness(.9)' }, { filter: 'brightness(1.12)', duration: 1.35, ease: 'sine.inOut' }, 1.75)
       // cámara: atravesamos el umbral
       .call(sonidoEntrada, null, 2.4)
       .to(cam, { scale: S * K, x: 60, y: -110, duration: 1.9, ease: 'power2.in' }, 2.4)
-      .to(glow, { opacity: 0, duration: .8, ease: 'power1.inOut' }, 3.5)
-      .call(() => document.dispatchEvent(new Event('ready')), null, 3.6)
       .to([wall, frame, leaf], { opacity: 0, duration: .55, ease: 'power1.inOut' }, 3.8);
   };
   hit.addEventListener('click', e => abrir(e.detail ? e.clientX : null, e.detail ? e.clientY : null));
@@ -200,7 +199,7 @@ function runIntro() {
   const saltar = () => {
     if (finished) return;
     if (tl) tl.kill(); if (idle) idle.kill(); started = true; finished = true;
-    gsap.killTweensOf([world, leaf, cam, glow, wall, frame]);
+    gsap.killTweensOf([world, leaf, cam, wall, frame]);
     document.body.classList.remove('loading'); lenis.start();
     document.dispatchEvent(new Event('ready'));
     gsap.to(intro, { opacity: 0, duration: .6, ease: 'power2.out', onComplete: () => intro.classList.add('done') });
